@@ -1,0 +1,13 @@
+@page
+@{
+    ViewData["Title"] = "Accueil";
+    string[] loisirs = ["Loisir 1", "Loisir 2", "Loisir 3"];
+}
+
+<h1>Bienvenue sur le site de Mathieu</h1>
+<ul>
+    @foreach (var loisir in loisirs)
+    {
+        <li>@loisir</li>
+    }
+</ul>

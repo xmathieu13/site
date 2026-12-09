@@ -1,0 +1,18 @@
+@page "{id:int?}"
+@model site.Pages.MessagesModel
+@{ ViewData["Title"] = "Messages"; }
+<h1>Messages recus</h1>
+<p>Nombre de messages : @Model.Messages.Count</p>
+
+
+<ul>
+    @foreach(var m in Model.Messages)
+    {
+        <li>@m.Email @m.Message <a href="/Messages/@m.Id">Voir</a>
+        <form method="post" asp-page-handler="Supprimer" asp-route-id="@m.Id">
+            <button type="submit">Supprimer</button>
+        </form>
+        <a href="/Modifier/@m.Id" type="button">Modifier</a>
+        </li>
+    }
+</ul>

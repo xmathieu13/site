@@ -1,0 +1,9 @@
+@page "{id:int}"
+@model site.Pages.ModifierModel
+
+<h1>Modifier le message</h1>
+<form method="post">
+    <textarea asp-for="Texte"></textarea>
+    <div asp-validation-summary="All"></div>
+    <button type="submit">Enregistrer</button>
+</form>

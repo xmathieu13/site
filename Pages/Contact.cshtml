@@ -1,0 +1,29 @@
+@page
+@model site.Pages.ContactModel
+@{ ViewData["Title"] = "Contact"; }
+
+<h1>Contact</h1>
+<p>Page de contact.</p>
+@if(Model.Confirmation != null)
+{
+    <p>@Model.Confirmation</p>
+}
+
+<form  method="post">
+    <p>
+        <label asp-for="Nom"></label><br>        
+        <input asp-for="Nom">
+        <span asp-validation-for="Nom"></span>
+    </p>
+    <p>
+        <label asp-for="Email"></label><br>
+        <input asp-for="Email" type="email">
+        <span asp-validation-for="Email"></span>
+    </p>
+    <p>
+        <label asp-for="Message"></label><br>
+        <textarea asp-for="Message"></textarea>
+    </p>
+    <div asp-validation-summary="All"></div>
+    <button type="submit">Envoyer</button>
+</form>

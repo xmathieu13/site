@@ -1,0 +1,19 @@
+@page 
+@model site.Pages.CategoriesModel
+@{ ViewData["Title"] = "Categorie"; }
+<ul>
+    @foreach(var c in Model.Categorys)
+    {
+        <li>@c.Name <form method="post" asp-page-handler="Delete" asp-route-id="@c.Id">
+            <button type="submit">Supprimer</button>
+        </form>
+        <a href="/Update/@c.Id">Modifier</a>
+        </li>
+    }
+</ul>
+<form method="POST" asp-page-handler="Create">
+    <label for="">Nom</label>
+    <input type="text" asp-for="Name">
+    <div asp-validation-summary="All"></div>
+    <button type="submit">valider</button>
+</form>

@@ -1,0 +1,12 @@
+@page "{id:int}"
+@model site.Pages.UpdateModel
+
+
+
+<h1>Modifier la catégorie</h1>
+<form method="POST">
+    <label for="">Categorie</label>
+    <input type="text" asp-for="Name">
+    <div asp-validation-summary="All"></div>
+    <button type="submit">Valider</button>
+</form>

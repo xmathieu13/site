@@ -1,0 +1,32 @@
+@page
+@using site.Data
+@model site.Pages.ArticlesModel
+
+@{ ViewData["Title"] = "Article"; }
+
+
+<h1>liste des articles</h1>
+
+<ul>
+    @foreach(var  a in Model.articles)
+{
+        @if (@a.CategoryId != null)
+        {
+            <li><h3>@a.Category?.Name</h3><br>
+        <p>@a.Content</p>
+    </li>
+        }
+    }
+</ul>
+
+<form method="post">
+    <select asp-for="CategoryId">
+        @foreach(var c in Model.categories)
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+        <textarea asp-for="content"></textarea>
+        <div asp-validation-summary="All"></div>
+        <button type="submit">Valider</button>
+</form>
