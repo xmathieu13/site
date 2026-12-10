@@ -10,10 +10,12 @@ public class ContactModel : PageModel
 {
     private readonly AppDbContext _db;
     private readonly IHeureService  _iheureService;
-    public ContactModel(AppDbContext db,IHeureService iheureService)
+    private readonly IConfiguration _configuration;
+    public ContactModel(AppDbContext db,IHeureService iheureService, IConfiguration configuration)
     {
         _db = db;
         _iheureService = iheureService;
+        _configuration = configuration;
     }
     [BindProperty]
     [Required(ErrorMessage = "Pas bon")]
@@ -44,6 +46,7 @@ public class ContactModel : PageModel
         };
         _db.Messages.Add(message);
         await _db.SaveChangesAsync();
-        Confirmation = $"Merci {Nom}, ton message a bien été reçu le {_iheureService.Maintenant()}. On te recontacteras sur {Email}";
+        var site = _configuration["Reglages:Nom"];
+        Confirmation = $"Merci {Nom}, ton message a bien été reçu le {_iheureService.Maintenant()}. On te recontacteras sur {Email} depuis le site {site}";
     }
 }

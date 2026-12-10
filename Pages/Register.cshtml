@@ -1,0 +1,19 @@
+﻿@page
+@model site.Pages.RegisterModel
+
+@{ ViewData["Title"] = "Inscription"; }
+
+<h1>Inscription</h1>
+
+<form method="post">
+    <label for="username">Username</label>
+    <input type="text" id="username" asp-for="@Model.UserName">
+    <label for="email">Email</label>
+    <input type="email" id="email" asp-for="@Model.Email">
+    <label for="firstPass">Mot de passe</label>
+    <input type="password"  id="firstPass" asp-for="@Model.Password">
+    <label for="secondPass">Répéter le mot de passe</label>
+    <input type="password" id="secondPass" asp-for="@Model.SecondPassword">
+    <div asp-validation-summary="All"></div>
+    <button type="submit">Valider</button>
+</form>
