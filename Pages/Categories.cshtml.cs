@@ -4,14 +4,17 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using site.Data;
+using site.Services;
 
 namespace site.Pages;
 public class CategoriesModel :PageModel
 {
     private readonly AppDbContext _db;
-    public  CategoriesModel(AppDbContext db)
+    private readonly CategoryService _categoryService;
+    public  CategoriesModel(AppDbContext db,CategoryService categoryService)
     {
        _db = db;  
+       _categoryService = categoryService;
     }
     public List<Category> Categorys {get;set;} =[];
     public async Task OnGet()
@@ -29,45 +32,27 @@ public class CategoriesModel :PageModel
          await this.OnGet();
          return Page();
       }
-      if(await _db.Categories.AnyAsync(c =>c.Name == Name))
+      if(await _categoryService.ExistingCategory(Name,null))
         {
             ModelState.AddModelError("Erreur","La categorie existe déja");
             await this.OnGet();
             return Page();
         }
-      var cat = new Category
-      {
-         Name = Name
-      };
-      _db.Categories.Add(cat);
-      await _db.SaveChangesAsync();
+      await _categoryService.CreateCategory(Name);
    
       return RedirectToPage("Categories");
    }
 
-   public Category? cat = null;
-   
    public async Task<IActionResult> OnPostDelete(int id)
-
-
    {
-      cat = await _db.Categories.FindAsync(id);
-      if(cat != null)
+      if (!await _categoryService.DeleteCategory(id))
       {
-       
-         if(await _db.Articles.Where(a=> a.CategoryId == cat.Id).CountAsync() !=0)
-         {
-            ModelState.AddModelError("Erreur","La categorie contient des articles");
-            await this.OnGet();
-            return Page();
-         }
-         else{
-
-             _db.Remove(cat);
-            await _db.SaveChangesAsync();
-         }
+         ModelState.Clear();
+         ModelState.AddModelError("Erreur","La categorie contient des articles");
+         await this.OnGet();
+         return Page();
       }
-   
+
       return RedirectToPage("Categories");
    }
 

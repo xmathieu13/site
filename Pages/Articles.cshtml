@@ -8,7 +8,7 @@
 <h1>liste des articles</h1>
 
 <ul>
-    @foreach(var  a in Model.articles)
+    @foreach(var  a in Model.Articles)
 {
         @if (@a.CategoryId != null)
         {
@@ -21,12 +21,12 @@
 
 <form method="post">
     <select asp-for="CategoryId">
-        @foreach(var c in Model.categories)
+        @foreach(var c in Model.Categories)
             {
                 <option value="@c.Id">@c.Name</option>
             }
         </select>
-        <textarea asp-for="content"></textarea>
+        <textarea asp-for="Text"></textarea>
         <div asp-validation-summary="All"></div>
         <button type="submit">Valider</button>
 </form>

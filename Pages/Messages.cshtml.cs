@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using site.Data;
-
+using Microsoft.EntityFrameworkCore;
 namespace site.Pages;
 
 
@@ -17,27 +17,32 @@ public class MessagesModel :PageModel
     
     public List<ContactMessage> Messages{get;set;} = [];
     public ContactMessage ? Message = null;
-    public void OnGet( int? id)
+    public async Task OnGet( int? id)
     {
-        Message = _db.Messages.Find(id);
-        if (Message != null)                  
-        {                             
-            Messages.Add(Message);   
+        
+        if (id != null)                  
+        {
+            Message = await _db.Messages.FindAsync(id);
+            if (Message != null)
+            {
+                Messages.Add(Message); 
+            }
+              
         }
         else
         {
-            Messages = _db.Messages.ToList();
+            Messages = await _db.Messages.ToListAsync();
         }
         
     }
 
-    public IActionResult OnPostSupprimer(int id)
+    public async Task<IActionResult> OnPostSupprimer(int id)
     {
-        Message = _db.Messages.Find(id);
+        Message = await _db.Messages.FindAsync(id);
         if (Message != null)                  
         {                             
             _db.Messages.Remove(Message);
-            _db.SaveChanges();   
+            await _db.SaveChangesAsync();   
         }
         return RedirectToPage("Messages",new {id=(int?)null});
     }

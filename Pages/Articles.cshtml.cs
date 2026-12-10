@@ -1,48 +1,50 @@
+using site.Services;
+
 namespace site.Pages;
 
 using site.Data;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 public class ArticlesModel :PageModel
 {
-    private readonly AppDbContext _db;
-    public  ArticlesModel(AppDbContext db) 
+    private readonly ArticleService  _articleService;
+    public  ArticlesModel(ArticleService articleService) 
     {
-        _db = db;
+        _articleService = articleService;
     }
 
-    public List<Category> categories = [];
-    public List<Article> articles = [];
+    public List<Category> Categories = [];
+    public List<Article> Articles = [];
 
     [BindProperty]
     [Required(ErrorMessage = "Contenu manquant")]
-    public string content{get;set;} = "";
+    public string Text{get;set;} = "";
 
     [BindProperty]
     public int CategoryId {get;set;}
-    public void OnGet()
+    public async Task OnGet()
     {
-        categories = _db.Categories.ToList();
-        articles = _db.Articles.Include(a => a.Category).ToList();
+        Categories = await _articleService.AllCategories();
+        Articles = await _articleService.AllArticles();
     }
 
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPost()
     {
         if (!ModelState.IsValid)
         {
-            this.OnGet();
+            await this.OnGet();
             return Page();
         }
-        var article = new Article
+
+        if (!await _articleService.CreateArticle(Text, CategoryId))
         {
-            Content = content,
-            CategoryId =  CategoryId
-        };
-        _db.Articles.Add(article);
-        _db.SaveChanges();
+            ModelState.AddModelError("Erreur","La categorie n'existe pas");
+            await this.OnGet();
+            return Page();
+        }
+        
         return RedirectToPage("Articles");
     }
 }
