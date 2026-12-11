@@ -6,7 +6,22 @@
     <title>@ViewData["Title"]</title>
 </head>
 <body>
-     <nav><a href="/">Accueil</a> | <a href="/Contact">Contact</a></nav>
+<nav>
+    <a href="/">Accueil</a> | 
+    <a asp-page="/Contact">Contact</a>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <span>Bonjour @User.Identity.Name</span>
+        <form method="post" asp-page="/Logout">
+            <button type="submit">Déconnexion</button>
+        </form>
+    }
+    else
+    {
+        <a asp-page="/Login">Connexion</a>
+        <a asp-page="/Register">Inscription</a>
+    }
+</nav>
     @RenderBody()
 </body>
 </html>

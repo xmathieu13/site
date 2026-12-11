@@ -7,10 +7,10 @@ namespace site.Pages;
 
 public class RegisterModel:PageModel
 {
-    private readonly RegisterService _registerService;
-    public RegisterModel(RegisterService registerService)
+    private readonly AccountService _accountService;
+    public RegisterModel(AccountService accountService)
     {
-        _registerService = registerService;
+        _accountService = accountService;
     }
 
     public void OnGet()
@@ -51,7 +51,7 @@ public class RegisterModel:PageModel
             return Page();
         }
 
-        var result = await _registerService.AddUser(Email, Password, UserName);
+        var result = await _accountService.AddUser(Email, Password, UserName);
         if (!result.Succeeded)
         { 
             this.OnGet();
@@ -63,4 +63,5 @@ public class RegisterModel:PageModel
         }
         return  RedirectToPage("Articles");
     }
+    
 }

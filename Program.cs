@@ -7,6 +7,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+/*
+ * Authentification et solidite du mot de passe
+ * 
+ */
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 {
     options.Password.RequiredLength = 8;
@@ -16,12 +20,38 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
     options.Password.RequireNonAlphanumeric = false;
     options.User.RequireUniqueEmail = true;
 }).AddEntityFrameworkStores<AppDbContext>();
+
+/*
+ * Serivces ajoutés pour l'injection de dépendance
+ */
 builder.Services.AddScoped<IHeureService, HeureService>();
 builder.Services.AddScoped<CategoryService, CategoryService>();
 builder.Services.AddScoped<ArticleService, ArticleService>();
-builder.Services.AddScoped<RegisterService, RegisterService>();
+builder.Services.AddScoped<AccountService, AccountService>();
 var app = builder.Build();
 
+/*
+ * Création d'un utilisateur admin 
+ */
+using (var scope = app.Services.CreateScope())
+{
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+    if (!await roleManager.RoleExistsAsync("Admin"))
+    {
+        await roleManager.CreateAsync(new IdentityRole("Admin"));
+    }
+    var emailAdmin = builder.Configuration["Admin:Email"];
+    if (!string.IsNullOrEmpty(emailAdmin))
+    {
+        var user= await userManager.FindByEmailAsync(emailAdmin);
+        if (user != null && !await userManager.IsInRoleAsync(user,"Admin"))
+        {
+           await userManager.AddToRoleAsync(user,"Admin");
+        }
+    }
+    
+}
 
 
 app.UseStaticFiles();

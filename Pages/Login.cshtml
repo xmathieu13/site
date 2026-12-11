@@ -1,0 +1,14 @@
+﻿@page
+@model site.Pages.LoginModel
+
+<h1>Connexion</h1>
+
+
+<form method="post">
+    <label asp-for="Username">Username</label>
+    <input type="text" asp-for="Username">
+    <label asp-for="Password">Mot de passe</label>
+    <input type="password" asp-for="Password">
+    <div asp-validation-summary="All"></div>
+    <button type="submit">Valider</button>
+</form>
