@@ -1,0 +1,17 @@
+﻿@page "{id:int}"
+@model site.Pages.OneArticle
+@{ ViewData["Title"] = "Un article"; }
+
+<h1>Modifier un article</h1>
+
+<form method="post">
+    <select asp-for="IdCategory">
+        @foreach(var c in Model.Categories)
+        {
+            <option value="@c.Id" selected="@(c.Id == Model.OneArticleView?.CategoryId ? "selected" : null)">@c.Name</option>
+        }
+    </select>
+    <textarea asp-for="Text"></textarea>
+    <div asp-validation-summary="All"></div>
+    <button type="submit" class="btn">Valider</button>
+</form>

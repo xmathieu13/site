@@ -64,11 +64,16 @@ using (var scope = app.Services.CreateScope())
     }
     
 }
-
-
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Erreur/500");
+}
+app.UseStatusCodePagesWithReExecute("/Erreur/{0}");
 app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapRazorPages();
+
 
 app.Run();

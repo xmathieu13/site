@@ -30,7 +30,7 @@ public class ArticlesModel :PageModel
         Articles = await _articleService.AllArticles();
     }
 
-    public async Task<IActionResult> OnPost()
+    public async Task<IActionResult> OnPostCreate()
     {
         if (!User.IsInRole("Admin")) return Forbid();
         
@@ -43,6 +43,20 @@ public class ArticlesModel :PageModel
         if (!await _articleService.CreateArticle(Text, CategoryId))
         {
             ModelState.AddModelError("Erreur","La categorie n'existe pas");
+            await this.OnGet();
+            return Page();
+        }
+        
+        return RedirectToPage("Articles");
+    }
+
+    public async Task<IActionResult> OnPostDelete(int id)
+    {
+        if (!User.IsInRole("Admin")) return Forbid();
+        var result = await _articleService.DeleteArticle(id);
+        if (!result)
+        {
+            ModelState.AddModelError("Erreur","L'article n'existe plus");
             await this.OnGet();
             return Page();
         }

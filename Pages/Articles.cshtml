@@ -1,5 +1,4 @@
 @page
-@using site.Data
 @model site.Pages.ArticlesModel
 
 @{ ViewData["Title"] = "Article"; }
@@ -13,14 +12,23 @@
         @if (@a.CategoryId != null)
         {
             <li><h3>@a.Category?.Name</h3><br>
-        <p>@a.Content</p>
+                <p>@a.Content @if (User.IsInRole("Admin"))
+                              {
+                                  <a asp-page="/OneArticle" asp-route-id="@a.Id">Modifier</a>
+                              }</p>
+                @if (User.IsInRole("Admin"))
+                {
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@a.Id">
+                        <button type="submit">Supprimer l'article</button>
+                    </form>
+                }
     </li>
         }
     }
 </ul>
 @if (User.IsInRole("Admin"))
 {
-    <form method="post">
+    <form method="post" asp-page-handler="Create">
         <select asp-for="CategoryId">
             @foreach(var c in Model.Categories)
             {
@@ -31,4 +39,5 @@
         <div asp-validation-summary="All"></div>
         <button type="submit">Valider</button>
     </form>
+    
 }

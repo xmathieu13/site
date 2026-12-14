@@ -68,4 +68,9 @@ public class CategoryService
         return true;
         
     }
+
+    public async Task<List<Category>> AllCategory()
+    {
+        return await _dbContext.Categories.ToListAsync();
+    }
 }
