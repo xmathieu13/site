@@ -7,7 +7,7 @@
         <li>@c.Name <form method="post" asp-page-handler="Delete" asp-route-id="@c.Id">
             <button type="submit">Supprimer</button>
         </form>
-        <a href="/Update/@c.Id">Modifier</a>
+        <a asp-page="/Update" asp-route-id="@c.Id">Modifier</a>
         </li>
     }
 </ul>

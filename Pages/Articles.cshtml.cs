@@ -32,6 +32,8 @@ public class ArticlesModel :PageModel
 
     public async Task<IActionResult> OnPost()
     {
+        if (!User.IsInRole("Admin")) return Forbid();
+        
         if (!ModelState.IsValid)
         {
             await this.OnGet();

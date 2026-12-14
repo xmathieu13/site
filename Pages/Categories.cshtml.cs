@@ -1,5 +1,6 @@
 
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +8,7 @@ using site.Data;
 using site.Services;
 
 namespace site.Pages;
+[Authorize(Roles = "Admin")]
 public class CategoriesModel :PageModel
 {
     private readonly AppDbContext _db;

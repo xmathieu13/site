@@ -1,0 +1,28 @@
+{
+  "name": "site",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild Client/app.js --bundle --minify --outdir=wwwroot/dist",
+    "watch": "esbuild Client/app.js --bundle --outdir=wwwroot/dist --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xmathieu13/site.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/xmathieu13/site/issues"
+  },
+  "homepage": "https://github.com/xmathieu13/site#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.9"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

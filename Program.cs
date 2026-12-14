@@ -19,8 +19,20 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
     options.Password.RequireLowercase = true;
     options.Password.RequireNonAlphanumeric = false;
     options.User.RequireUniqueEmail = true;
-}).AddEntityFrameworkStores<AppDbContext>();
-
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(builder.Configuration.GetValue<int>("Reglages:TimeBlocked"));
+    options.Lockout.MaxFailedAccessAttempts = builder.Configuration.GetValue<int>("Reglages:MaxEchecs");
+}).AddEntityFrameworkStores<AppDbContext>().AddErrorDescriber<FrenchIdentityErrorDescriber>();
+builder.Services.Configure<RouteOptions>(options =>
+{
+    options.LowercaseUrls = true;
+    options.LowercaseQueryStrings = true;
+});
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Login";
+    options.LogoutPath = "/Logout";
+    options.AccessDeniedPath = "/Refused";
+});
 /*
  * Serivces ajoutés pour l'injection de dépendance
  */

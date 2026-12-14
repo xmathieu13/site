@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/dist/app.css">
 </head>
+<script src="~/dist/app.js"></script>
 <body>
+
 <nav>
-    <a href="/">Accueil</a> | 
+    <a href="/">Accueil</a> |
     <a asp-page="/Contact">Contact</a>
     @if (User.Identity?.IsAuthenticated == true)
     {
@@ -22,6 +25,6 @@
         <a asp-page="/Register">Inscription</a>
     }
 </nav>
-    @RenderBody()
+@RenderBody()
 </body>
 </html>

@@ -18,10 +18,11 @@
         }
     }
 </ul>
-
-<form method="post">
-    <select asp-for="CategoryId">
-        @foreach(var c in Model.Categories)
+@if (User.IsInRole("Admin"))
+{
+    <form method="post">
+        <select asp-for="CategoryId">
+            @foreach(var c in Model.Categories)
             {
                 <option value="@c.Id">@c.Name</option>
             }
@@ -29,4 +30,5 @@
         <textarea asp-for="Text"></textarea>
         <div asp-validation-summary="All"></div>
         <button type="submit">Valider</button>
-</form>
+    </form>
+}

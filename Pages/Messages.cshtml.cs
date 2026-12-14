@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using site.Data;
@@ -6,6 +7,7 @@ namespace site.Pages;
 
 
 
+[Authorize(Roles = "Admin")]
 public class MessagesModel :PageModel
 {   
     private readonly AppDbContext _db;

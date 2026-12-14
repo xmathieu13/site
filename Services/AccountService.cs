@@ -25,7 +25,7 @@ public class AccountService
 
     public async Task<SignInResult> Login(string username, string password)
     {
-        return await _signInManager.PasswordSignInAsync(username,password, false,  false);
+        return await _signInManager.PasswordSignInAsync(username,password, false,  true);
     }
 
     public async Task Logout()
