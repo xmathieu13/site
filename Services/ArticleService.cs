@@ -34,9 +34,13 @@ public class ArticleService
         return await _db.Categories.ToListAsync();
     }
     
-    public  async Task<List<Article>> AllArticles()
+    public  async Task <PagesResult> AllArticles(int page, int articlePerPage = 10)
     {
-        return await _db.Articles.Include(a => a.Category).ToListAsync();
+        var oldPage = Math.Max(page,1) - 1;
+        var count = await _db.Articles.CountAsync();
+        var totalPages = (int)Math.Ceiling((double)count / articlePerPage);
+        var articles = await _db.Articles.Include(a => a.Category).OrderByDescending(a=>a.Id).Skip(oldPage*articlePerPage).Take(articlePerPage).ToListAsync();
+        return new PagesResult(articles,totalPages);
     }
     
     public async Task<bool> DeleteArticle(int articleId)

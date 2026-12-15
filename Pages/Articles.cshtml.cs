@@ -17,6 +17,8 @@ public class ArticlesModel :PageModel
 
     public List<Category> Categories = [];
     public List<Article> Articles = [];
+    public int TotalPage;
+    public int CurrentPage;
 
     [BindProperty]
     [Required(ErrorMessage = "Contenu manquant")]
@@ -24,19 +26,22 @@ public class ArticlesModel :PageModel
 
     [BindProperty]
     public int CategoryId {get;set;}
-    public async Task OnGet()
+    public async Task OnGet(int pageNumber=1)
     {
         Categories = await _articleService.AllCategories();
-        Articles = await _articleService.AllArticles();
+        var result = await _articleService.AllArticles(pageNumber);
+        Articles = result.Articles;
+        TotalPage = result.TotalPages;
+        CurrentPage = Math.Max(pageNumber, 1);
     }
 
-    public async Task<IActionResult> OnPostCreate()
+    public async Task<IActionResult> OnPostCreate(int pageNumber =1)
     {
         if (!User.IsInRole("Admin")) return Forbid();
         
         if (!ModelState.IsValid)
         {
-            await this.OnGet();
+            await this.OnGet(pageNumber);
             return Page();
         }
 
@@ -50,14 +55,14 @@ public class ArticlesModel :PageModel
         return RedirectToPage("Articles");
     }
 
-    public async Task<IActionResult> OnPostDelete(int id)
+    public async Task<IActionResult> OnPostDelete(int id,int pageNumber =1)
     {
         if (!User.IsInRole("Admin")) return Forbid();
         var result = await _articleService.DeleteArticle(id);
         if (!result)
         {
             ModelState.AddModelError("Erreur","L'article n'existe plus");
-            await this.OnGet();
+            await this.OnGet(pageNumber);
             return Page();
         }
         
