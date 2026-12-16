@@ -57,7 +57,7 @@ public class ArticleService
 
     public async Task<Article?> OneArticle(int articleId)
     {
-        return await _db.Articles.FindAsync(articleId);
+        return await _db.Articles.Include(a => a.Category).FirstOrDefaultAsync(a => a.Id == articleId);
     }
 
     public async Task<bool> UpdateArticle(int id, string content, int? categoryId)

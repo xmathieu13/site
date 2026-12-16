@@ -1,0 +1,13 @@
+﻿@page
+@model site.Pages.Upload
+
+<form enctype="multipart/form-data" method="post">
+    <input type="file" asp-for="Fichier">
+    <div asp-validation-summary="All"></div>
+    <button type="submit">Envoyer</button>
+</form>
+
+@if (@Model.NomFichier != null)
+{
+    <img src="/uploads/@Model.NomFichier"/>
+}

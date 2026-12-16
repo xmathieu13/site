@@ -1,5 +1,8 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using site.Data;
 using site.Services;
 
@@ -27,6 +30,7 @@ builder.Services.Configure<RouteOptions>(options =>
     options.LowercaseUrls = true;
     options.LowercaseQueryStrings = true;
 });
+builder.Services.AddControllers();
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Login";
@@ -40,6 +44,33 @@ builder.Services.AddScoped<IHeureService, HeureService>();
 builder.Services.AddScoped<CategoryService, CategoryService>();
 builder.Services.AddScoped<ArticleService, ArticleService>();
 builder.Services.AddScoped<AccountService, AccountService>();
+builder.Services.AddScoped<JwtService, JwtService>();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Vue", policy =>
+    {
+        policy.WithOrigins(builder.Configuration.GetValue<string>("Reglages:Origin") ?? throw new InvalidOperationException()).AllowAnyHeader().AllowAnyMethod().AllowCredentials();
+    });
+});
+builder.Services.AddAuthentication().AddJwtBearer("Jwt", options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = false,
+        ValidateAudience = false,
+        ValidateLifetime = true,
+        IssuerSigningKey = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)),
+    };
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            context.Token = context.Request.Cookies["BEARER"];
+            return Task.CompletedTask;
+        }
+    };
+});
 var app = builder.Build();
 
 /*
@@ -64,15 +95,20 @@ using (var scope = app.Services.CreateScope())
     }
     
 }
+/*
+ * Gestion des erreurs
+ */
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Erreur/500");
 }
+app.UseCors("Vue");
 app.UseStatusCodePagesWithReExecute("/Erreur/{0}");
+
 app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
-
+app.MapControllers();
 app.MapRazorPages();
 
 
